@@ -1,0 +1,12 @@
+Opsets: [('ai.onnx.ml', 1), ('ai.onnx', 9)] | IR version 4
+Inputs: [('input', 'tensor(float)', ['N', 21])]
+Outputs: [('label', 'tensor(int64)', ['N']), ('probabilities', 'tensor(float)', ['N', 3])]
+Example CTG0001: predicted 2, probabilities [7.8e-05, 0.999877, 4.5e-05], true 2
+Example CTG0006: predicted 3, probabilities [2.9e-05, 4.3e-05, 0.999928], true 3
+Batch: int64 (2114,) | float32 (2114, 3)
+Labels within {1,2,3}: True
+Probability rows sum to 1: True
+argmax(probabilities) matches label with class order [1,2,3]: True
+Wrong input (20 columns): rejected (InvalidArgument)
+Wrong input (float64 dtype): rejected (InvalidArgument)
+ONNX vs source LightGBM: label agreement 2114/2114, max |probability difference| 1.32e-07
